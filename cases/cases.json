@@ -1,0 +1,37 @@
+[
+  {
+    "name": "supported: light paraphrase",
+    "answer": "You can return unused items within thirty days of delivery. Standard shipping costs $4.99.",
+    "expected": ["SUPPORTED", "SUPPORTED"]
+  },
+  {
+    "name": "not supported: invented perk",
+    "answer": "Loyalty members earn double points on every purchase.",
+    "expected": ["UNSUPPORTED"]
+  },
+  {
+    "name": "in between: true refund window plus an invented courier label",
+    "answer": "You can return unused items within 30 days and we send a prepaid courier label.",
+    "expected": ["PARTIAL"]
+  },
+  {
+    "name": "contradicts: wrong number, flipped negation",
+    "answer": "You can return unused items within 60 days of delivery. Gift cards are refundable.",
+    "expected": ["CONTRADICTED", "CONTRADICTED"]
+  },
+  {
+    "name": "off topic",
+    "answer": "Paris is the capital of France.",
+    "expected": ["UNSUPPORTED"]
+  },
+  {
+    "name": "mixed answer: each claim is judged separately",
+    "answer": "Refunds go to the original payment method within 5 business days. Support is available by phone on Sunday; gift cards are not refundable.",
+    "expected": ["SUPPORTED", "PARTIAL", "SUPPORTED"]
+  },
+  {
+    "name": "one wrong word in a long, otherwise exact claim",
+    "answer": "Customers can return used items within 30 days of delivery for a full refund.",
+    "expected": ["PARTIAL"]
+  }
+]
